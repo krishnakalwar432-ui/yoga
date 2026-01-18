@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitSyn Yoga AI - Your Intelligent Yoga Partner</title>
+  <meta name="description"
+    content="Master yoga poses with AI-powered real-time feedback. FitSyn Yoga AI uses advanced pose detection to guide your practice.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="imgs/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="imgs/favicon-16x16.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Particles Background -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-content">
+      <a href="index.html" class="nav-logo">
+        <span>🧘 FitSyn</span>
+      </a>
+      <div class="nav-links">
+        <a href="instructionsLearn.html" class="nav-link">Learn</a>
+        <a href="instructionsPractice.html" class="nav-link">Practice</a>
+        <a href="philoYoga.html" class="nav-link">Philosophy</a>
+        <a href="about.html" class="nav-link">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-glow hero-glow-1"></div>
+      <div class="hero-glow hero-glow-2"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span>✨</span>
+        <span>AI-Powered Yoga Assistant</span>
+      </div>
+
+      <h1 class="hero-title">FitSyn Yoga AI</h1>
+
+      <p class="hero-subtitle">
+        Master yoga poses with real-time AI feedback.
+        Your intelligent yoga partner that guides and corrects your form.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="instructionsLearn.html" class="btn btn-primary">
+          <span>📚</span> Learn Poses
+        </a>
+        <a href="instructionsPractice.html" class="btn btn-secondary">
+          <span>🏋️</span> Practice Mode
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section">
+    <div class="container">
+      <h2 class="text-center mb-lg">Why FitSyn Yoga AI?</h2>
+
+      <div class="features-grid">
+        <div class="glass-card feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3 class="feature-title">Real-Time Pose Detection</h3>
+          <p class="feature-desc">Advanced AI analyzes your body position using TensorFlow PoseNet for accurate
+            feedback.</p>
+        </div>
+
+        <div class="glass-card feature-card">
+          <div class="feature-icon">📊</div>
+          <h3 class="feature-title">Progress Tracking</h3>
+          <p class="feature-desc">Track your yoga journey with detailed statistics and session history.</p>
+        </div>
+
+        <div class="glass-card feature-card">
+          <div class="feature-icon">🎓</div>
+          <h3 class="feature-title">Learn & Practice</h3>
+          <p class="feature-desc">Two modes designed to help you learn new poses and master your practice.</p>
+        </div>
+
+        <div class="glass-card feature-card">
+          <div class="feature-icon">🌬️</div>
+          <h3 class="feature-title">Breathing Guidance</h3>
+          <p class="feature-desc">Synchronized breathing prompts to enhance your yoga experience.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="section">
+    <div class="container">
+      <div class="glass-card">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-number">6</div>
+            <div class="stat-label">Yoga Poses</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">3</div>
+            <div class="stat-label">Difficulty Levels</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Real-Time</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">∞</div>
+            <div class="stat-label">Practice Sessions</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Poses Section -->
+  <section class="section">
+    <div class="container">
+      <h2 class="text-center mb-lg">Available Poses</h2>
+
+      <div class="features-grid">
+        <div class="glass-card feature-card">
+          <img src="imgs/mountain.svg" alt="Mountain Pose" class="pose-image" style="width: 100px; height: 100px;">
+          <h3 class="feature-title">Mountain (Tadasana)</h3>
+          <p class="feature-desc">Foundation pose for balance and posture</p>
+        </div>
+
+        <div class="glass-card feature-card">
+          <img src="imgs/tree.svg" alt="Tree Pose" class="pose-image" style="width: 100px; height: 100px;">
+          <h3 class="feature-title">Tree (Vrksasana)</h3>
+          <p class="feature-desc">Balance and focus enhancement</p>
+        </div>
+
+        <div class="glass-card feature-card">
+          <img src="imgs/dog.svg" alt="Downward Dog" class="pose-image" style="width: 100px; height: 100px;">
+          <h3 class="feature-title">Downward Dog</h3>
+          <p class="feature-desc">Full body stretch and strength</p>
+        </div>
+
+        <div class="glass-card feature-card">
+          <img src="imgs/warrior1.svg" alt="Warrior I" class="pose-image" style="width: 100px; height: 100px;">
+          <h3 class="feature-title">Warrior I</h3>
+          <p class="feature-desc">Strength and determination</p>
+        </div>
+
+        <div class="glass-card feature-card">
+          <img src="imgs/warrior2.svg" alt="Warrior II" class="pose-image" style="width: 100px; height: 100px;">
+          <h3 class="feature-title">Warrior II</h3>
+          <p class="feature-desc">Power and stability</p>
+        </div>
+
+        <div class="glass-card feature-card">
+          <img src="imgs/chair.svg" alt="Chair Pose" class="pose-image" style="width: 100px; height: 100px;">
+          <h3 class="feature-title">Chair (Utkatasana)</h3>
+          <p class="feature-desc">Leg strength and endurance</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section">
+    <div class="container">
+      <div class="glass-card text-center" style="padding: 4rem;">
+        <h2 class="mb-md">Ready to Begin Your Journey?</h2>
+        <p class="mb-lg" style="max-width: 600px; margin-left: auto; margin-right: auto;">
+          Start with our Learn mode to familiarize yourself with each pose,
+          then challenge yourself in Practice mode.
+        </p>
+        <div class="hero-buttons">
+          <a href="instructionsLearn.html" class="btn btn-primary">Start Learning</a>
+          <a href="philoYoga.html" class="btn btn-secondary">Explore Philosophy</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>FitSyn Yoga AI &copy; 2026 | Powered by TensorFlow & ML5.js</p>
+      <p class="mt-sm">
+        <a href="philoYoga.html">Philosophy</a> ·
+        <a href="about.html">About</a> ·
+        <a href="https://github.com" target="_blank">GitHub</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Particle Animation Script -->
+  <script src="main.js"></script>
+</body>
+
+</html>

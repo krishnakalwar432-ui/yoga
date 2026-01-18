@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn Yoga Poses - FitSyn Yoga AI</title>
+  <meta name="description" content="Instructions for learning yoga poses with FitSyn Yoga AI">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="imgs/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="imgs/favicon-16x16.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-content">
+      <a href="index.html" class="nav-logo">
+        <span>🧘 FitSyn</span>
+      </a>
+      <div class="nav-links">
+        <a href="instructionsLearn.html" class="nav-link" style="color: var(--primary);">Learn</a>
+        <a href="instructionsPractice.html" class="nav-link">Practice</a>
+        <a href="philoYoga.html" class="nav-link">Philosophy</a>
+        <a href="about.html" class="nav-link">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <h1>Learn Mode</h1>
+    <p style="max-width: 600px; margin: 0 auto;">
+      Follow these simple steps to get started with learning yoga poses
+    </p>
+  </section>
+
+  <!-- Instructions -->
+  <section class="section">
+    <div class="container">
+      <div class="instructions-grid">
+        <div class="glass-card instruction-step">
+          <span class="step-number">1</span>
+          <img src="imgs/allow.png" alt="Camera Access" class="step-icon"
+            style="width: 80px; height: auto; margin: 1rem auto; display: block;">
+          <h3 class="step-title text-center">Allow Camera Access</h3>
+          <p class="step-desc text-center">
+            Please accept the camera permission when prompted. The AI needs your webcam to analyze your poses in
+            real-time.
+          </p>
+        </div>
+
+        <div class="glass-card instruction-step">
+          <span class="step-number">2</span>
+          <img src="imgs/mountain.svg" alt="Pose Guide" class="step-icon"
+            style="width: 80px; height: auto; margin: 1rem auto; display: block;">
+          <h3 class="step-title text-center">Follow the Pose</h3>
+          <p class="step-desc text-center">
+            Perform the same pose (asana) as shown in the reference image. Make sure to face the same direction as
+            shown.
+          </p>
+        </div>
+
+        <div class="glass-card instruction-step">
+          <span class="step-number">3</span>
+          <img src="imgs/time.svg" alt="Timer" class="step-icon"
+            style="width: 80px; height: auto; margin: 1rem auto; display: block;">
+          <h3 class="step-title text-center">Hold for 10 Seconds</h3>
+          <p class="step-desc text-center">
+            Hold each pose for 10 seconds. The timer will restart if you lose the pose. Complete all six poses to
+            finish!
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tips Section -->
+  <section class="section">
+    <div class="container">
+      <div class="glass-card" style="max-width: 800px; margin: 0 auto;">
+        <h3 class="text-center mb-md">💡 Pro Tips</h3>
+        <div style="display: grid; gap: 1rem;">
+          <div style="display: flex; align-items: flex-start; gap: 1rem;">
+            <span style="font-size: 1.5rem;">📍</span>
+            <p style="margin: 0;">Stand in a well-lit area where your full body is visible to the camera</p>
+          </div>
+          <div style="display: flex; align-items: flex-start; gap: 1rem;">
+            <span style="font-size: 1.5rem;">👕</span>
+            <p style="margin: 0;">Wear fitted clothing so the AI can better track your body movements</p>
+          </div>
+          <div style="display: flex; align-items: flex-start; gap: 1rem;">
+            <span style="font-size: 1.5rem;">🧘</span>
+            <p style="margin: 0;">Clear some space around you to perform the poses safely</p>
+          </div>
+          <div style="display: flex; align-items: flex-start; gap: 1rem;">
+            <span style="font-size: 1.5rem;">🌬️</span>
+            <p style="margin: 0;">Remember to breathe deeply and steadily throughout each pose</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Action Buttons -->
+  <section class="section">
+    <div class="container text-center">
+      <div class="hero-buttons">
+        <a href="index.html" class="btn btn-secondary">
+          <span>←</span> Back to Home
+        </a>
+        <a href="learn.html" class="btn btn-primary">
+          <span>🎯</span> Start Learning
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>FitSyn Yoga AI &copy; 2026 | Powered by TensorFlow & ML5.js</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+
+</html>

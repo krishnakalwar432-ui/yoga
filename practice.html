@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice Mode - FitSyn Yoga AI</title>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="imgs/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="imgs/favicon-16x16.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="src/p5.min.js"></script>
+  <script src="src/ml5.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .practice-container {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .practice-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .video-section {
+      position: relative;
+    }
+
+    .video-wrapper {
+      position: relative;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: var(--border-glow);
+    }
+
+    .video-wrapper canvas {
+      display: block;
+      width: 100%;
+      max-width: 640px;
+      height: auto;
+    }
+
+    .loading-screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-secondary);
+      gap: 1.5rem;
+      z-index: 10;
+    }
+
+    .loading-screen.hidden {
+      display: none;
+    }
+
+    .info-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .pose-card {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .pose-card .pose-name {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .difficulty-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    .difficulty-easy {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--accent-green);
+    }
+
+    .difficulty-medium {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--accent-orange);
+    }
+
+    .difficulty-hard {
+      background: rgba(239, 68, 68, 0.2);
+      color: var(--accent-red);
+    }
+
+    .timer-card {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .timer-value {
+      font-size: 4.5rem;
+      font-weight: 800;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .breathing-card {
+      padding: 1.5rem;
+    }
+
+    .breathing-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .breath-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--gradient-primary);
+      animation: breathe 8s ease-in-out infinite;
+    }
+
+    .breath-text {
+      font-size: 1.1rem;
+      color: var(--text-primary);
+    }
+
+    .session-stats-card {
+      padding: 1.5rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .stat-item .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .stat-item .stat-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .feedback-card {
+      padding: 1.5rem;
+      text-align: center;
+      min-height: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feedback-text {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .feedback-success {
+      color: var(--accent-green);
+    }
+
+    .feedback-instruction {
+      color: var(--text-secondary);
+    }
+
+    .sparkle-icon {
+      display: none;
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      animation: pulse 1s ease-in-out infinite;
+    }
+
+    .sparkle-icon.show {
+      display: block;
+    }
+
+    @keyframes breathe {
+
+      0%,
+      100% {
+        transform: scale(0.8);
+        opacity: 0.5;
+      }
+
+      25% {
+        transform: scale(1.2);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.2);
+        opacity: 1;
+      }
+
+      75% {
+        transform: scale(0.8);
+        opacity: 0.5;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-content">
+      <a href="index.html" class="nav-logo">
+        <span>🧘 FitSyn</span>
+      </a>
+      <div class="nav-links">
+        <a href="instructionsLearn.html" class="nav-link">Learn</a>
+        <a href="instructionsPractice.html" class="nav-link" style="color: var(--primary);">Practice</a>
+        <a href="philoYoga.html" class="nav-link">Philosophy</a>
+        <a href="about.html" class="nav-link">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <section class="page-header">
+    <h1>Practice Mode</h1>
+    <p>Hold each pose and focus on your breathing</p>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="practice-container">
+      <!-- Video Section -->
+      <div class="video-section">
+        <div class="video-wrapper" id="video-wrapper">
+          <div class="loading-screen" id="loading-screen">
+            <div class="spinner"></div>
+            <p style="color: var(--text-primary); font-size: 1.2rem;">Loading AI Model...</p>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Please allow camera access</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info Panel -->
+      <div class="info-panel">
+        <!-- Current Pose -->
+        <div class="glass-card pose-card">
+          <h3
+            style="color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;">
+            Current Pose</h3>
+          <div class="pose-name" id="poseName">Mountain Tadasana</div>
+          <div class="difficulty-badge difficulty-medium" id="difficulty-badge">
+            <span>🌿</span>
+            <span id="difficulty-text">Medium</span>
+          </div>
+        </div>
+
+        <!-- Timer -->
+        <div class="glass-card timer-card">
+          <h3
+            style="color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;">
+            Time Remaining</h3>
+          <div class="timer-value" id="time">00:30</div>
+          <p style="color: var(--text-secondary); margin-top: 0.5rem;">seconds to hold</p>
+        </div>
+
+        <!-- Breathing Guide -->
+        <div class="glass-card breathing-card">
+          <h3
+            style="color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; text-align: center;">
+            Breathing Guide</h3>
+          <div class="breathing-content">
+            <div class="breath-circle"></div>
+            <div>
+              <p class="breath-text" id="breath-text">Breathe with the circle</p>
+              <p style="color: var(--text-muted); font-size: 0.8rem;">4s in • 4s hold • 4s out</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Session Stats -->
+        <div class="glass-card session-stats-card">
+          <h3
+            style="color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; text-align: center;">
+            Session Stats</h3>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-value" id="poses-done">0</div>
+              <div class="stat-label">Poses</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="total-time">0s</div>
+              <div class="stat-label">Time</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="accuracy">100%</div>
+              <div class="stat-label">Accuracy</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feedback -->
+        <div class="glass-card feedback-card" id="feedback-card">
+          <div class="sparkle-icon" id="sparkle">✨</div>
+          <div class="feedback-text feedback-instruction" id="feedback">Hold the pose steady...</div>
+        </div>
+
+        <!-- Back Button -->
+        <a href="index.html" class="btn btn-secondary" style="width: 100%;">
+          <span>←</span> Back to Home
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>FitSyn Yoga AI &copy; 2026 | Powered by TensorFlow & ML5.js</p>
+  </footer>
+
+  <script src="practice.js"></script>
+  <script>
+    // Initialize difficulty from saved preference
+    document.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem('fitsyn_difficulty') || 'medium';
+      const difficultyMap = {
+        easy: { label: 'Easy', emoji: '🌱', class: 'difficulty-easy' },
+        medium: { label: 'Medium', emoji: '🌿', class: 'difficulty-medium' },
+        hard: { label: 'Hard', emoji: '🔥', class: 'difficulty-hard' }
+      };
+
+      const badge = document.getElementById('difficulty-badge');
+      const text = document.getElementById('difficulty-text');
+      const config = difficultyMap[saved];
+
+      badge.className = 'difficulty-badge ' + config.class;
+      text.textContent = config.label;
+      badge.querySelector('span:first-child').textContent = config.emoji;
+    });
+  </script>
+</body>
+
+</html>

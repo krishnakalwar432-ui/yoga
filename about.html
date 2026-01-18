@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - FitSyn Yoga AI</title>
+  <meta name="description" content="About FitSyn Yoga AI - Your intelligent yoga assistant powered by machine learning">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="imgs/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="imgs/favicon-16x16.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-content">
+      <a href="index.html" class="nav-logo">
+        <span>🧘 FitSyn</span>
+      </a>
+      <div class="nav-links">
+        <a href="instructionsLearn.html" class="nav-link">Learn</a>
+        <a href="instructionsPractice.html" class="nav-link">Practice</a>
+        <a href="philoYoga.html" class="nav-link">Philosophy</a>
+        <a href="about.html" class="nav-link" style="color: var(--primary);">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <h1>About FitSyn</h1>
+    <p style="max-width: 600px; margin: 0 auto;">
+      Learn more about our AI-powered yoga assistant
+    </p>
+  </section>
+
+  <!-- About Content -->
+  <section class="section">
+    <div class="container">
+      <div class="glass-card" style="max-width: 900px; margin: 0 auto;">
+        <h2 class="mb-md">Welcome to FitSyn Yoga AI 🧘</h2>
+
+        <p class="mb-md">
+          FitSyn Yoga AI is an intelligent yoga assistant that uses advanced machine learning
+          to analyze your poses in real-time. Whether you're a beginner learning the basics
+          or an experienced yogi refining your practice, FitSyn provides instant feedback
+          to help you achieve proper form.
+        </p>
+
+        <h3 class="mb-sm mt-lg">How It Works</h3>
+        <p class="mb-md">
+          Using <a href="https://www.tensorflow.org/lite/models/pose_estimation/overview" target="_blank">TensorFlow
+            PoseNet</a>
+          for pose estimation and <a href="https://ml5js.org/" target="_blank">ML5.js</a> for machine learning in the
+          browser,
+          FitSyn detects your body position through your webcam and compares it against trained pose models.
+          The AI monitors your posture and tells you if you're doing it correctly.
+        </p>
+
+        <h3 class="mb-sm mt-lg">Features</h3>
+        <div style="display: grid; gap: 0.75rem; margin-bottom: 1.5rem;">
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <span style="color: var(--primary);">✓</span>
+            <span>Real-time pose detection and feedback</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <span style="color: var(--primary);">✓</span>
+            <span>6 classic yoga poses to master</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <span style="color: var(--primary);">✓</span>
+            <span>Learn mode for beginners (10-second holds)</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <span style="color: var(--primary);">✓</span>
+            <span>Practice mode with adjustable difficulty</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <span style="color: var(--primary);">✓</span>
+            <span>Breathing guidance for mindful practice</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <span style="color: var(--primary);">✓</span>
+            <span>Progress tracking and session statistics</span>
+          </div>
+        </div>
+
+        <h3 class="mb-sm mt-lg">Tech Stack</h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;">
+          <span
+            style="padding: 0.5rem 1rem; background: var(--bg-glass); border-radius: 50px; font-size: 0.9rem;">HTML5</span>
+          <span
+            style="padding: 0.5rem 1rem; background: var(--bg-glass); border-radius: 50px; font-size: 0.9rem;">CSS3</span>
+          <span
+            style="padding: 0.5rem 1rem; background: var(--bg-glass); border-radius: 50px; font-size: 0.9rem;">JavaScript</span>
+          <span
+            style="padding: 0.5rem 1rem; background: var(--bg-glass); border-radius: 50px; font-size: 0.9rem;">TensorFlow</span>
+          <span
+            style="padding: 0.5rem 1rem; background: var(--bg-glass); border-radius: 50px; font-size: 0.9rem;">PoseNet</span>
+          <span
+            style="padding: 0.5rem 1rem; background: var(--bg-glass); border-radius: 50px; font-size: 0.9rem;">ML5.js</span>
+          <span
+            style="padding: 0.5rem 1rem; background: var(--bg-glass); border-radius: 50px; font-size: 0.9rem;">p5.js</span>
+        </div>
+
+        <h3 class="mb-sm mt-lg">Credits</h3>
+        <p style="color: var(--text-secondary); font-size: 0.95rem;">
+          Original YogaAI concept by Divyata Gosai. Enhanced and rebranded as FitSyn Yoga AI
+          with improved UI/UX and additional features.
+        </p>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">
+          Icons from <a href="https://www.flaticon.com/" target="_blank">Flaticon</a> •
+          Blobs from <a href="https://www.blobmaker.app/" target="_blank">Blob Maker</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Action Buttons -->
+  <section class="section">
+    <div class="container text-center">
+      <div class="hero-buttons">
+        <a href="index.html" class="btn btn-secondary">
+          <span>←</span> Back to Home
+        </a>
+        <a href="https://github.com" target="_blank" class="btn btn-primary">
+          <span>📦</span> View on GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>FitSyn Yoga AI &copy; 2026 | Powered by TensorFlow & ML5.js</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn Poses - FitSyn Yoga AI</title>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="imgs/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="imgs/favicon-16x16.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="src/p5.min.js"></script>
+  <script src="src/ml5.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .learn-container {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .learn-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .video-section {
+      position: relative;
+    }
+
+    .video-wrapper {
+      position: relative;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: var(--border-glow);
+    }
+
+    .video-wrapper canvas {
+      display: block;
+      width: 100%;
+      max-width: 640px;
+      height: auto;
+    }
+
+    .loading-screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-secondary);
+      gap: 1.5rem;
+      z-index: 10;
+    }
+
+    .loading-screen.hidden {
+      display: none;
+    }
+
+    .info-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .pose-card {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .pose-card .pose-name {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    .pose-card .pose-image {
+      width: 180px;
+      height: 180px;
+      margin: 1rem auto;
+      filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.4));
+    }
+
+    .timer-card {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .timer-value {
+      font-size: 4rem;
+      font-weight: 800;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-section {
+      padding: 1.5rem;
+    }
+
+    .progress-title {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .progress-dots-large {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .progress-dot-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .progress-dot-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-glass);
+      border: 2px solid var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      transition: all 0.3s ease;
+    }
+
+    .progress-dot-circle.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      box-shadow: 0 0 20px var(--primary);
+      color: white;
+    }
+
+    .progress-dot-circle.completed {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: white;
+    }
+
+    .progress-dot-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .feedback-card {
+      padding: 1.5rem;
+      text-align: center;
+      min-height: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feedback-text {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .feedback-success {
+      color: var(--accent-green);
+    }
+
+    .feedback-instruction {
+      color: var(--text-secondary);
+    }
+
+    .sparkle-icon {
+      display: none;
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      animation: pulse 1s ease-in-out infinite;
+    }
+
+    .sparkle-icon.show {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-content">
+      <a href="index.html" class="nav-logo">
+        <span>🧘 FitSyn</span>
+      </a>
+      <div class="nav-links">
+        <a href="instructionsLearn.html" class="nav-link" style="color: var(--primary);">Learn</a>
+        <a href="instructionsPractice.html" class="nav-link">Practice</a>
+        <a href="philoYoga.html" class="nav-link">Philosophy</a>
+        <a href="about.html" class="nav-link">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <section class="page-header">
+    <h1>Learn Mode</h1>
+    <p>Follow the poses and hold each for 10 seconds</p>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="learn-container">
+      <!-- Video Section -->
+      <div class="video-section">
+        <div class="video-wrapper" id="video-wrapper">
+          <div class="loading-screen" id="loading-screen">
+            <div class="spinner"></div>
+            <p style="color: var(--text-primary); font-size: 1.2rem;">Loading AI Model...</p>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Please allow camera access</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info Panel -->
+      <div class="info-panel">
+        <!-- Current Pose -->
+        <div class="glass-card pose-card">
+          <h3
+            style="color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;">
+            Current Pose</h3>
+          <div class="pose-name" id="poseName">Mountain</div>
+          <img id="poseImg" src="imgs/mountain.svg" alt="Pose" class="pose-image">
+        </div>
+
+        <!-- Timer -->
+        <div class="glass-card timer-card">
+          <h3
+            style="color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;">
+            Time Remaining</h3>
+          <div class="timer-value" id="time">00:10</div>
+          <p style="color: var(--text-secondary); margin-top: 0.5rem;">seconds to hold</p>
+        </div>
+
+        <!-- Progress -->
+        <div class="glass-card progress-section">
+          <div class="progress-title">Progress</div>
+          <div class="progress-dots-large" id="progress-dots">
+            <div class="progress-dot-item">
+              <div class="progress-dot-circle active" data-pose="0">1</div>
+              <span class="progress-dot-label">Mountain</span>
+            </div>
+            <div class="progress-dot-item">
+              <div class="progress-dot-circle" data-pose="1">2</div>
+              <span class="progress-dot-label">Tree</span>
+            </div>
+            <div class="progress-dot-item">
+              <div class="progress-dot-circle" data-pose="2">3</div>
+              <span class="progress-dot-label">Dog</span>
+            </div>
+            <div class="progress-dot-item">
+              <div class="progress-dot-circle" data-pose="3">4</div>
+              <span class="progress-dot-label">Warrior I</span>
+            </div>
+            <div class="progress-dot-item">
+              <div class="progress-dot-circle" data-pose="4">5</div>
+              <span class="progress-dot-label">Warrior II</span>
+            </div>
+            <div class="progress-dot-item">
+              <div class="progress-dot-circle" data-pose="5">6</div>
+              <span class="progress-dot-label">Chair</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feedback -->
+        <div class="glass-card feedback-card" id="feedback-card">
+          <div class="sparkle-icon" id="sparkle">✨</div>
+          <div class="feedback-text feedback-instruction" id="feedback">Hold the pose steady...</div>
+        </div>
+
+        <!-- Back Button -->
+        <a href="index.html" class="btn btn-secondary" style="width: 100%;">
+          <span>←</span> Back to Home
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>FitSyn Yoga AI &copy; 2026 | Powered by TensorFlow & ML5.js</p>
+  </footer>
+
+  <script src="learn.js"></script>
+</body>
+
+</html>

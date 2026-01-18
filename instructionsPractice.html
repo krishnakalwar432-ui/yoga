@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice Mode - FitSyn Yoga AI</title>
+  <meta name="description" content="Instructions for practicing yoga poses with FitSyn Yoga AI">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="imgs/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="imgs/favicon-16x16.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-content">
+      <a href="index.html" class="nav-logo">
+        <span>🧘 FitSyn</span>
+      </a>
+      <div class="nav-links">
+        <a href="instructionsLearn.html" class="nav-link">Learn</a>
+        <a href="instructionsPractice.html" class="nav-link" style="color: var(--primary);">Practice</a>
+        <a href="philoYoga.html" class="nav-link">Philosophy</a>
+        <a href="about.html" class="nav-link">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <h1>Practice Mode</h1>
+    <p style="max-width: 600px; margin: 0 auto;">
+      Challenge yourself with longer hold times to deepen your practice
+    </p>
+  </section>
+
+  <!-- Difficulty Selector -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="glass-card" style="max-width: 600px; margin: 0 auto;">
+        <h3 class="text-center mb-md">Select Difficulty</h3>
+        <div class="difficulty-selector" id="difficulty-selector">
+          <button class="difficulty-btn" data-level="easy" onclick="selectDifficulty('easy')">
+            🌱 Easy (5s)
+          </button>
+          <button class="difficulty-btn active" data-level="medium" onclick="selectDifficulty('medium')">
+            🌿 Medium (10s)
+          </button>
+          <button class="difficulty-btn" data-level="hard" onclick="selectDifficulty('hard')">
+            🔥 Hard (30s)
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instructions -->
+  <section class="section">
+    <div class="container">
+      <div class="instructions-grid">
+        <div class="glass-card instruction-step">
+          <span class="step-number">1</span>
+          <img src="imgs/allow.png" alt="Camera Access" class="step-icon"
+            style="width: 80px; height: auto; margin: 1rem auto; display: block;">
+          <h3 class="step-title text-center">Allow Camera Access</h3>
+          <p class="step-desc text-center">
+            Accept the camera permission to let the AI track your pose in real-time.
+          </p>
+        </div>
+
+        <div class="glass-card instruction-step">
+          <span class="step-number">2</span>
+          <div
+            style="width: 80px; height: 80px; margin: 1rem auto; display: flex; align-items: center; justify-content: center; font-size: 3rem;">
+            🧘
+          </div>
+          <h3 class="step-title text-center">Hold the Pose</h3>
+          <p class="step-desc text-center">
+            Perform and hold each pose for the selected duration. Focus on proper form.
+          </p>
+        </div>
+
+        <div class="glass-card instruction-step">
+          <span class="step-number">3</span>
+          <img src="imgs/time.svg" alt="Timer" class="step-icon"
+            style="width: 80px; height: auto; margin: 1rem auto; display: block;">
+          <h3 class="step-title text-center">Breathe & Focus</h3>
+          <p class="step-desc text-center">
+            The timer resets if you break the pose. Remember to breathe deeply!
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Breathing Guide Preview -->
+  <section class="section">
+    <div class="container">
+      <div class="glass-card" style="max-width: 600px; margin: 0 auto;">
+        <h3 class="text-center mb-md">🌬️ Breathing Guide</h3>
+        <div class="breathing-guide">
+          <div class="breathing-circle"></div>
+          <p class="breathing-text" style="margin: 0;">Breathe with the circle</p>
+        </div>
+        <p class="text-center mt-md" style="color: var(--text-muted); font-size: 0.9rem;">
+          During practice, follow the breathing guide to maintain steady breath
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Action Buttons -->
+  <section class="section">
+    <div class="container text-center">
+      <div class="hero-buttons">
+        <a href="index.html" class="btn btn-secondary">
+          <span>←</span> Back to Home
+        </a>
+        <a href="practice.html" class="btn btn-primary">
+          <span>🏋️</span> Start Practice
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>FitSyn Yoga AI &copy; 2026 | Powered by TensorFlow & ML5.js</p>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    function selectDifficulty(level) {
+      // Update UI
+      document.querySelectorAll('.difficulty-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      document.querySelector(`[data-level="${level}"]`).classList.add('active');
+
+      // Save preference
+      if (window.FitSyn && window.FitSyn.DifficultyManager) {
+        window.FitSyn.DifficultyManager.set(level);
+      }
+      localStorage.setItem('fitsyn_difficulty', level);
+    }
+
+    // Initialize from saved preference
+    document.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem('fitsyn_difficulty') || 'medium';
+      selectDifficulty(saved);
+    });
+  </script>
+</body>
+
+</html>
